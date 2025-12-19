@@ -20,7 +20,10 @@ Created to be both an educational resource and a practical tool for geometric ex
 **Target Users:** UI/UX designers, educators, CS students learning graphics programming
 
 **Architecture** 
-**Frontend:** React.js \+ Material-UI for responsive UI **Rendering Engine:** HTML5 Canvas for 2D graphics **Native Integration:** GTK (C/C++) for Linux/Windows performance-critical operations **State Management:** React Context API for tool settings (color, brush size)
+* **Frontend:** React.js \+ Material-UI for responsive UI 
+* **Rendering Engine:** HTML5 Canvas for 2D graphics 
+* **Native Integration:** GTK (C/C++) for Linux/Windows performance-critical operations
+* **State Management:** React Context API for tool settings (color, brush size)
 
 **GTK** (formerly **GIMP Toolkit**) is a **free, open-source library** used to create **graphical user interfaces (GUIs)** for desktop applications
 
@@ -29,7 +32,7 @@ Created to be both an educational resource and a practical tool for geometric ex
 **Widget-Based:** Provides buttons, menus, dialogs, etc., for building interfaces  
 **Used in Popular Apps:** GIMP (Image Editor), GNOME (Linux Desktop Environment), Inkscape (Vector Graphics Tool)
 
-## ---
+---
 
 **🏗️ Project Structure**
 
@@ -53,7 +56,7 @@ Draze/
 ├── resources.rc               \# Windows resource file (icons, metadata)  
 └── README.md                  \# Project documentation
 
-## ---
+---
 
  **🛠️ Tech Stack & Libraries**
 
@@ -96,7 +99,9 @@ Draze/
 ---
 
 **🧬 Architecture & Data Flow**
-**Monolithic, Dual-Platform Design** Web: Single-page React app, all logic runs in-browser Native: Single binary, all logic in one process, modularized via headers and source files
+
+**Monolithic, Dual-Platform Design** 
+* Web: Single-page React app, all logic runs in-browser Native: Single binary, all logic in one process, modularized via headers and source files
 
 ### **Data Flow**
 
@@ -105,7 +110,8 @@ Draze/
 * Native:  
   * User → GTK Signal → FigureStack Update → Cairo Redraw → (Undo/Redo/Sidebar updated)
 
-**Component & Module Structure** Web: Modular React components (Canvas, Sidebar, Toolbar, BottomBar, ColorPicker, CodePreview), CSS-in-JS, and separate style files Native: Header files for each logical module (canvas, sidebar, buttons, etc.), with clear separation of concerns
+**Component & Module Structure** 
+* Web: Modular React components (Canvas, Sidebar, Toolbar, BottomBar, ColorPicker, CodePreview), CSS-in-JS, and separate style files Native: Header files for each logical module (canvas, sidebar, buttons, etc.), with clear separation of concerns
 
 ---
 
@@ -225,7 +231,7 @@ Draze/
 
 ---
 
-📚 Appendix: Codebase & Data Flow Diagram 
+**📚 Appendix: Codebase & Data Flow Diagram**
 
 flowchart TD  
     User \--\>|Web| ReactApp  
@@ -249,8 +255,15 @@ flowchart TD
 
 **🏁 Getting Started**
 
-**Web (React)** npm install npm start Open [http://localhost:3000](http://localhost:3000/)
-**Native (C/GTK)** sudo apt install libgtk-3-dev make ./draze
+**Web (React)** 
+* npm install 
+* npm start 
+* Open [http://localhost:3000](http://localhost:3000/)
+
+**Native (C/GTK)** 
+* sudo apt install libgtk-3-dev 
+* make 
+* ./draze
 
 ---
 
