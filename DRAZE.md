@@ -19,9 +19,10 @@ Created to be both an educational resource and a practical tool for geometric ex
 
 **Target Users:** UI/UX designers, educators, CS students learning graphics programming
 
-### **Architecture** **Frontend:** React.js \+ Material-UI for responsive UI **Rendering Engine:** HTML5 Canvas for 2D graphics **Native Integration:** GTK (C/C++) for Linux/Windows performance-critical operations **State Management:** React Context API for tool settings (color, brush size)
+**Architecture** 
+**Frontend:** React.js \+ Material-UI for responsive UI **Rendering Engine:** HTML5 Canvas for 2D graphics **Native Integration:** GTK (C/C++) for Linux/Windows performance-critical operations **State Management:** React Context API for tool settings (color, brush size)
 
-### **GTK** (formerly **GIMP Toolkit**) is a **free, open-source library** used to create **graphical user interfaces (GUIs)** for desktop applications
+**GTK** (formerly **GIMP Toolkit**) is a **free, open-source library** used to create **graphical user interfaces (GUIs)** for desktop applications
 
 **Key Features of GTK**  
 **Cross-Platform:** Works on Linux, Windows, and macOS  
@@ -34,23 +35,23 @@ Created to be both an educational resource and a practical tool for geometric ex
 
 Draze/  
 ├── src/                    	\# React application source (frontend)  
-│   ├── components/        \# Modular React components (Canvas, Sidebar, Toolbar, etc.)  
+│   ├── components/             \# Modular React components (Canvas, Sidebar, Toolbar, etc.)  
 │   ├── styles/             	\# CSS styles for the web app  
 │   └── App.js              	\# Main React application logic  
 ├── public/                 	\# Static assets for the web app  
-│   ├── index.html            \# Main HTML file (web entry point)  
-│   └── logo.ico                  \# Application icon  
+│   ├── index.html              \# Main HTML file (web entry point)  
+│   └── logo.ico                \# Application icon  
 ├── headers/                    \# C/C++ header files (native backend)  
 │   ├── canvas/                 \# Canvas drawing logic and shape definitions  
-│   ├── main/                    \# Core windowing and user manual logic  
+│   ├── main/                   \# Core windowing and user manual logic  
 │   ├── sidebar/                \# Sidebar and UI controls for GTK  
-│   ├── css/                        \# Native CSS styling for GTK  
-│   └── ...                            \# Other UI and logic headers  
-├── main.c                        \# Main C application (GTK entry point)  
+│   ├── css/                    \# Native CSS styling for GTK  
+│   └── ...                     \# Other UI and logic headers  
+├── main.c                      \# Main C application (GTK entry point)  
 ├── Makefile                    \# Build instructions for native app  
-├── package.json             \# JS dependencies and scripts for React app  
+├── package.json               \# JS dependencies and scripts for React app  
 ├── resources.rc               \# Windows resource file (icons, metadata)  
-└── README.md               \# Project documentation
+└── README.md                  \# Project documentation
 
 ## ---
 
@@ -62,7 +63,6 @@ Draze/
 * Material-UI (MUI) 🎨 — Consistent, accessible UI components  
 * HTML5 Canvas 🖼️ — For rendering geometric figures interactively  
 * CSS3 & styled-components 🎨 — Custom and responsive styling
-
 * Fabric.js 🧵 — (Optional) For advanced canvas manipulation
 
 ### **Backend (Native Desktop)**
@@ -70,14 +70,12 @@ Draze/
 * C / C++ 💻 — Core logic for the native application  
 * GTK+ 3 🖥️ — Cross-platform GUI toolkit for the native desktop interface  
 * Cairo 🖌️ — 2D graphics library for drawing shapes in GTK
-
 * Windows API 🪟 — For resource management and native integration (via resources.rc)
 
 ### **Build & Tooling**
 
 * Makefile 🛠️ — For compiling the native C/GTK application  
 * npm 📦 — For managing JS dependencies and scripts
-
 * Git 🔗 — Version control and collaboration
 
 ---
@@ -98,8 +96,7 @@ Draze/
 ---
 
 **🧬 Architecture & Data Flow**
-
-### **Monolithic, Dual-Platform Design** Web: Single-page React app, all logic runs in-browser Native: Single binary, all logic in one process, modularized via headers and source files
+**Monolithic, Dual-Platform Design** Web: Single-page React app, all logic runs in-browser Native: Single binary, all logic in one process, modularized via headers and source files
 
 ### **Data Flow**
 
@@ -108,7 +105,7 @@ Draze/
 * Native:  
   * User → GTK Signal → FigureStack Update → Cairo Redraw → (Undo/Redo/Sidebar updated)
 
-### **Component & Module Structure** Web: Modular React components (Canvas, Sidebar, Toolbar, BottomBar, ColorPicker, CodePreview), CSS-in-JS, and separate style files Native: Header files for each logical module (canvas, sidebar, buttons, etc.), with clear separation of concerns
+**Component & Module Structure** Web: Modular React components (Canvas, Sidebar, Toolbar, BottomBar, ColorPicker, CodePreview), CSS-in-JS, and separate style files Native: Header files for each logical module (canvas, sidebar, buttons, etc.), with clear separation of concerns
 
 ---
 
@@ -228,7 +225,8 @@ Draze/
 
 ---
 
-**📚 Appendix: Codebase & Data Flow Diagram**  
+📚 Appendix: Codebase & Data Flow Diagram 
+
 flowchart TD  
     User \--\>|Web| ReactApp  
     User \--\>|Native| GTKApp  
@@ -246,13 +244,13 @@ flowchart TD
     CairoCanvas \--\> FigureStackCStruct  
     FigureStackCStruct \--\> UndoRedoStack  
     FigureStackCStruct \--\> ShapeDrawingFunctions  
+
 ---
 
 **🏁 Getting Started**
 
-### **Web (React)** npm install npm start Open [http://localhost:3000](http://localhost:3000/)
-
-### **Native (C/GTK)** sudo apt install libgtk-3-dev make ./draze
+**Web (React)** npm install npm start Open [http://localhost:3000](http://localhost:3000/)
+**Native (C/GTK)** sudo apt install libgtk-3-dev make ./draze
 
 ---
 
@@ -267,7 +265,8 @@ Accessibility – The web version makes it easy for anyone to try the tool insta
 Performance and offline capability – The native version provides lower-latency drawing, integrates with the OS, and works without internet access. Additionally, implementing both pushed me to design modular code and think carefully about how to translate features across very different tech stacks
 
 **How do the web and native versions maintain feature parity?**  
-I used a mirroring approach to feature development. For every feature on the web, I designed an equivalent GTK implementation in C. Both use a similar mental model — a shape stack, undo/redo operations, and a modular UI — which makes it easier to keep them in sync  
+I used a mirroring approach to feature development. For every feature on the web, I designed an equivalent GTK implementation in C. Both use a similar mental model — a shape stack, undo/redo operations, and a modular UI — which makes it easier to keep them in sync
+  
 ---
 
 **Frontend (React) Specific**
@@ -343,6 +342,7 @@ Testing was mostly manual, focusing on:
 
 **How do you handle invalid inputs?**  
 All coordinate and parameter inputs are validated before being used. In JS, I check types and ranges; in C, I validate input before processing to avoid undefined behavior  
+
 ---
 
 **Future & Improvements**
